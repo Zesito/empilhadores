@@ -1,0 +1,232 @@
+<mvc:View
+  controllerName="com.graphicsleader.empilhadores.empilhadores.controller.Empilhadores"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:core="sap.ui.core"
+  displayBlock="true">
+
+  <Page id="page" showHeader="false">
+    <content>
+
+      <Toolbar id="tbHeader">
+        <Button id="btnNavBack" icon="sap-icon://nav-back" type="Transparent" press="onNavBack"/>
+        <Text id="txtPadrao" text="Padrão" class="sapUiTinyMarginBegin sapUiTinyMarginEnd"/>
+        <Button id="btnArrowDown" icon="sap-icon://slim-arrow-down" type="Transparent"/>
+      </Toolbar>
+
+      <Panel id="pnFiltros" expandable="false">
+        <headerToolbar>
+          <Toolbar id="tbFiltrosHeader">
+            <ToolbarSpacer id="tsFiltrosHeader"/>
+            <Link id="lnkOcultarFiltros" text="Ocultar barra de filtros" press="onToggleFiltros"/>
+            <Text id="txtFiltrosCount"
+               text="{= 'Filtros (' +
+                 ( (${filterModel>/ordem} ? 1 : 0) +
+                 (${filterModel>/material} ? 1 : 0) +
+                 (${filterModel>/dataInicioDe} ? 1 : 0) +
+                 (${filterModel>/horaInicio} ? 1 : 0) +
+                 (${filterModel>/estado} ? 1 : 0) +
+                 (${filterModel>/centrosTrabalho}.length > 0 ? 1 : 0) +
+                 (${filterModel>/dataPlaneamentoDe} ? 1 : 0) +
+                 (${filterModel>/aprovisionado} ? 1 : 0) ) +
+                 ')' }"
+            class="sapUiTinyMarginBegin sapUiTinyMarginEnd"/>
+            <Button id="btnIniciar" text="Iniciar" type="Emphasized" press="onIniciar"/>
+          </Toolbar>
+        </headerToolbar>
+
+        <VBox id="vbFiltrosContainer" visible="{filterModel>/expanded}" class="sapUiSmallMarginTop">
+
+          <!-- LINHA 1: campos que dividem igualmente toda a largura -->
+          <HBox id="hbFiltrosLinha1" width="100%">
+
+            <VBox id="vbOrdem" class="sapUiTinyMarginEnd">
+              <layoutData>
+                 <FlexItemData id="fidOrdem" growFactor="1" baseSize="0%"/>
+              </layoutData>
+              <Label id="lblOrdem" text="Ordem:"/>
+              <Input id="inpOrdem" value="{filterModel>/ordem}"/>
+            </VBox>
+
+            <VBox id="vbMaterial" class="sapUiTinyMarginEnd">
+              <layoutData>
+                <FlexItemData id="fidMaterial" growFactor="1" baseSize="0%"/>
+              </layoutData>
+              <Label id="lblMaterial" text="Material:"/>
+              <Input id="inpMaterial" value="{filterModel>/material}"/>
+            </VBox>
+
+            <VBox id="vbDataInicio" class="sapUiTinyMarginEnd">
+              <layoutData>
+                <FlexItemData id="fidDataInicio" growFactor="1" baseSize="0%"/>
+              </layoutData>
+              <Label id="lblDataInicio" text="Data início:"/>
+              <DateRangeSelection id="drsDataInicio"
+                dateValue="{filterModel>/dataInicioDe}"
+                secondDateValue="{filterModel>/dataInicioAte}"/>
+            </VBox>
+
+            <VBox id="vbHoraInicio" class="sapUiTinyMarginEnd">
+              <layoutData>
+                <FlexItemData id="fidHoraInicio" growFactor="1" baseSize="0%"/>
+              </layoutData>
+              <Label id="lblHoraInicio" text="Hora início:"/>
+              <TimePicker id="tpHoraInicio" value="{filterModel>/horaInicio}"/>
+            </VBox>
+
+            <VBox id="vbEstado">
+              <layoutData>
+                <FlexItemData id="fidEstado" growFactor="1" baseSize="0%"/>
+              </layoutData>
+              <Label id="lblEstado" text="Estado:"/>
+              <Select id="selEstado" selectedKey="{filterModel>/estado}">
+                <core:Item id="itmEmpty" key="" text=""/>
+                <core:Item id="itmPorIniciar" key="00" text="Por iniciar"/>
+                <core:Item id="itmParada" key="03" text="Parada"/>
+              </Select>
+            </VBox>
+
+          </HBox>
+
+          <!-- LINHA 2: -->
+          <HBox id="hbFiltrosLinha2" width="100%" class="sapUiSmallMarginTop">
+
+            <VBox id="vbCentroTrabalho" class="sapUiTinyMarginEnd">
+              <layoutData>
+                <FlexItemData id="fidCentroTrabalho" growFactor="1" baseSize="0%"/>
+              </layoutData>
+              <Label id="lblCentroTrabalho" text="Centro trabalho:"/>
+              <MultiInput id="miCentroTrabalho" tokenUpdate="onCentroTrabalhoTokenUpdate"/>
+            </VBox>
+
+            <VBox id="vbDataPlaneamento" class="sapUiTinyMarginEnd">
+              <layoutData>
+                <FlexItemData id="fidDataPlaneamento" growFactor="1" baseSize="0%"/>
+              </layoutData>
+              <Label id="lblDataPlaneamento" text="Data de planeamento:"/>
+              <DateRangeSelection id="drsDataPlaneamento"
+                dateValue="{filterModel>/dataPlaneamentoDe}"
+                secondDateValue="{filterModel>/dataPlaneamentoAte}"/>
+            </VBox>
+
+            <VBox id="vbAprovisionado" class="sapUiTinyMarginEnd">
+              <layoutData>
+                <FlexItemData id="fidAprovisionado" growFactor="1" baseSize="0%"/>
+              </layoutData>
+              <Label id="lblAprovisionado" text="Aprovisionado:"/>
+              <Select id="selAprovisionado" selectedKey="{filterModel>/aprovisionadoFiltro}">
+                <core:Item id="itmAprovTodos" key="" text=""/>
+                <core:Item id="itmAprovSim" key="S" text="Sim"/>
+                <core:Item id="itmAprovNao" key="N" text="Não"/>
+              </Select>
+            </VBox>
+
+            <!-- colunas vazias, só para manter o alinhamento da grade de 5 colunas -->
+            <VBox id="vbFiltrosLinha2Slot4">
+              <layoutData>
+                <FlexItemData id="fidSlot4" growFactor="1" baseSize="0%"/>
+              </layoutData>
+            </VBox>
+
+            <VBox id="vbFiltrosLinha2Slot5">
+              <layoutData>
+                <FlexItemData id="fidSlot5" growFactor="1" baseSize="0%"/>
+              </layoutData>
+            </VBox>
+
+          </HBox>
+
+        </VBox>
+
+      </Panel>
+
+      <Toolbar id="tbAprov" class="sapUiSmallMarginTop">
+        <core:Icon id="icShipping" src="sap-icon://shipping-status"/>
+        <Title id="ttlAprov" text="Aprovisionamento Impressão" level="H2" class="sapUiTinyMarginBegin"/>
+      </Toolbar>
+
+      <List id="lstOrdens"
+            items="{ordens>/Ordens}"
+            growing="true"
+            growingThreshold="20">
+        <headerToolbar>
+          <Toolbar id="tbOrdensHeader">
+            <Title id="ttlOrdens" text="Ordens ({ordens>/Ordens/length})"/>
+            <ToolbarSpacer id="tsOrdens"/>
+            <Button id="btnRefresh" icon="sap-icon://refresh" type="Transparent" press="onRefresh"/>
+            <Button id="btnSettings" icon="sap-icon://action-settings" type="Transparent" press="onSettings"/>
+          </Toolbar>
+        </headerToolbar>
+
+        <items>
+          <CustomListItem id="cliOrdem">
+            <VBox id="vbOrdemItem" class="sapUiSmallMarginBegin">
+
+              <!-- CABEÇALHO DAS COLUNAS (apenas no primeiro item, opcional) -->
+              <HBox id="hbCabecalho" visible="{= ${ordens>Ordem} === ${ordens>/Ordens/0/Ordem} }"
+                    alignItems="Center" class="sapUiTinyMarginBottom">
+                <HBox id="hbColOrdem" width="12%"><Text id="txtColOrdem" text="Ordem" textAlign="Begin"/></HBox>
+                <HBox id="hbColOperacao" width="8%"><Text id="txtColOperacao" text="Operação" textAlign="Begin"/></HBox>
+                <HBox id="hbColMaterial" width="35%" class="sapUiSmallMarginEnd"><Text id="txtColMaterial" text="Material" textAlign="Begin"/></HBox>
+                <HBox id="hbColDataInicio" width="10%"><Text id="txtColDataInicio" text="Data início" textAlign="Begin"/></HBox>
+                <HBox id="hbColHoraInicio" width="10%"><Text id="txtColHoraInicio" text="Hora início" textAlign="Begin"/></HBox>
+                <HBox id="hbColCentroTrabalho" width="10%"><Text id="txtColCentroTrabalho" text="Centro de trabalho" textAlign="Begin"/></HBox>
+                <HBox id="hbColEstado" width="10%"><Text id="txtColEstado" text="Estado" textAlign="Begin"/></HBox>
+                <HBox id="hbColAcoes" width="5%"/>
+              </HBox>
+
+              <!-- LINHA PRINCIPAL -->
+              <HBox id="hbLinha" alignItems="Center" class="sapUiTinyMarginBottom">
+                <HBox id="hbOrdem" width="12%"><Text id="txtOrdem" text="{ordens>Ordem}" textAlign="Begin"/></HBox>
+                <HBox id="hbOperacao" width="8%"><Text id="txtOperacao" text="{ordens>Operacao}" textAlign="Begin"/></HBox>
+                <HBox id="hbMaterial" width="35%" class="sapUiSmallMarginEnd"><Text id="txtMaterial" text="{ordens>Material}" textAlign="Begin"/></HBox>
+                <HBox id="hbDataInicio" width="10%"><Text id="txtDataInicio" text="{ordens>DataInicio}" textAlign="Begin"/></HBox>
+                <HBox id="hbHoraInicio" width="10%"><Text id="txtHoraInicio" text="{ordens>HoraInicio}" textAlign="Begin"/></HBox>
+                <HBox id="hbCentroTrabalho" width="10%"><Text id="txtCentroTrabalho" text="{ordens>CentroTrabalho}" textAlign="Begin"/></HBox>
+                <HBox id="hbEstado" width="10%">
+                  <ObjectStatus id="osEstado" text="{ordens>Estado} ({ordens>EstadoCodigo})"
+                                icon="sap-icon://status-critical"
+                                state="{= ${ordens>EstadoCodigo} === '03' ? 'Error' : 'None' }"/>
+                </HBox>
+                <HBox id="hbAcoes" width="5%" justifyContent="End">
+                  <Button id="btnToggleDetail"
+                             icon="{= ${ordens>expanded} ? 'sap-icon://slim-arrow-down' : 'sap-icon://slim-arrow-right' }"
+                             type="Transparent"
+                             press="onToggleDetail"/>
+                </HBox>
+              </HBox>
+
+              <!-- PAINEL DE DETALHE -->
+              <Panel id="pnDetalhe" visible="{ordens>expanded}" backgroundDesign="Solid"
+                     class="detailPanelHighlight">
+                <form:SimpleForm id="sfDetalhe"
+                    layout="ResponsiveGridLayout"
+                    columnsXL="2"
+                    columnsL="2"
+                    columnsM="1">
+                  <Label id="lblProcImp" text="Processo de impressão"/><Text id="txtProcImp" text="{ordens>ProcessoImpressao}"/>
+                  <Label id="lblPadraoCor" text="Padrão de Cor"/><Text id="txtPadraoCor" text="{ordens>PadraoCor}"/>
+                  <Label id="lblReservaVerniz" text="Reserva Verniz"/><Text id="txtReservaVerniz" text="{ordens>ReservaVerniz}"/>
+                  <Label id="lblTipoVerniz" text="Tipo de Verniz"/><Text id="txtTipoVerniz" text="{ordens>TipoVerniz}"/>
+                </form:SimpleForm>
+
+                <List id="lstComponentes" items="{ordens>Componentes}">
+                  <StandardListItem id="sliComp"
+                    title="{ordens>Codigo}: {ordens>Descricao}"
+                    info="{ordens>Quantidade} {ordens>Unidade}"/>
+                </List>
+
+                <HBox id="hbAprov" justifyContent="End" alignItems="Center">
+                  <Text id="txtAprov" text="Aprovisionado" class="sapUiTinyMarginEnd"/>
+                  <CheckBox id="cbAprov" selected="{ordens>Aprovisionado}"/>
+                </HBox>
+              </Panel>
+            </VBox>
+          </CustomListItem>
+        </items>
+      </List>
+
+    </content>
+  </Page>
+</mvc:View>

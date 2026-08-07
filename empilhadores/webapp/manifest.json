@@ -1,0 +1,98 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "com.graphicsleader.empilhadores.empilhadores",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "4a820e81-0a3a-4c96-8371-0f68850dea24"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.150.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "ordens": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "localService/mockdata/Ordens.json"
+      },
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.graphicsleader.empilhadores.empilhadores.i18n.i18n"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+    "config": {
+    "routerClass": "sap.m.routing.Router",
+    "controlAggregation": "pages",
+    "controlId": "app",
+    "transition": "slide",
+    "viewType": "XML",
+    "viewPath": "com.graphicsleader.empilhadores.empilhadores.view",
+    "async": true
+  },
+      "routes": [
+        {
+          "name": "Empilhadores",
+          "pattern": "",
+          "target": "Empilhadores"
+        }
+      ],
+      "targets": {
+        "Empilhadores": {
+          "viewName": "Empilhadores",
+          "viewLevel": 1
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.graphicsleader.empilhadores.empilhadores.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
